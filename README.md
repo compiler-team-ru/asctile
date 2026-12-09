@@ -52,7 +52,7 @@ available. Artifacts expire after 90 days.
 
 All builders use digest-pinned PyPA `manylinux_2_28` images for AArch64 and
 x86_64. The images provide CPython 3.9–3.14 and the GNU toolchain. LLVM revision
-`cd708029e0b2869e80abe31ddb175f7c35361f90` is built from source inside the same
+`ca7933e47d3a3451d81e72ac174dcb5aa28b59d1` is built from source inside the same
 baseline, so no prebuilt archive with a newer glibc requirement is used.
 
 The manual [`llvm.yml`](https://github.com/compiler-team-ru/asctile/blob/main/.github/workflows/llvm.yml)
@@ -116,7 +116,7 @@ and SHA256 hashes. The manifest becomes complete only after every wheel
 has been downloaded from PyPI and verified. Container builders consume this
 manifest rather than resolving independent "latest" versions per target.
 
-Wheel builders download checksum-pinned LLVM archives from the `llvm-cd708029-manylinux_2_28-v1` release. The native `toolchains.yml` export retains the exact source-built toolchains independently of Python and CANN; wheel jobs never compile LLVM.
+Wheel builders download checksum-pinned LLVM archives from the `llvm-ca7933e-manylinux_2_28-v1` release. The native `toolchains.yml` export retains the exact source-built toolchains independently of Python and CANN; wheel jobs never compile LLVM.
 
 A complete target manifest (schema 2) may include `incompatible_targets` with
 native clean-install evidence. Python 3.9 cannot import source revisions using

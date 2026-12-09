@@ -37,8 +37,8 @@ jobs:
           tags: llvm-manylinux-2-28
           build-args: |
             BASE_IMAGE=${{ matrix.base_image }}
-          cache-from: type=gha,scope=llvm-manylinux-2-28-${{ matrix.arch }}
-          cache-to: type=gha,scope=llvm-manylinux-2-28-${{ matrix.arch }},mode=max
+          cache-from: type=gha,scope=llvm-ca7933e-manylinux-2-28-${{ matrix.arch }}
+          cache-to: type=gha,scope=llvm-ca7933e-manylinux-2-28-${{ matrix.arch }},mode=max
       - name: Verify and archive LLVM
         run: |
           set -euo pipefail
@@ -55,7 +55,7 @@ jobs:
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: llvm-cd708029-manylinux_2_28-${{ matrix.arch }}
+          name: llvm-ca7933e-manylinux_2_28-${{ matrix.arch }}
           path: out/*
           compression-level: 0
           retention-days: 90

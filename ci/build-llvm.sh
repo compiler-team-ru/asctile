@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-revision=cd708029e0b2869e80abe31ddb175f7c35361f90
+revision=ca7933e47d3a3451d81e72ac174dcb5aa28b59d1
 case "$(uname -m)" in
   x86_64) llvm_target=X86 ;;
   aarch64) llvm_target=AArch64 ;;
@@ -39,6 +39,6 @@ rm -rf /tmp/llvm-source /tmp/llvm-build
 
 mkdir -p /opt/licenses
 curl --fail --location --connect-timeout 20 --max-time 120 \
-  https://raw.githubusercontent.com/llvm/llvm-project/cd708029e0b2869e80abe31ddb175f7c35361f90/llvm/LICENSE.TXT \
+  https://raw.githubusercontent.com/llvm/llvm-project/ca7933e47d3a3451d81e72ac174dcb5aa28b59d1/llvm/LICENSE.TXT \
   -o /opt/licenses/LLVM.txt
 echo '8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee  /opt/licenses/LLVM.txt' | sha256sum -c -

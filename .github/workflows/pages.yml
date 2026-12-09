@@ -74,11 +74,11 @@ jobs:
         uses: actions/cache@v5
         with:
           path: cann.run
-          key: cann_9.2.0-beta.2_linux-x86_64
+          key: cann_9.3.0-beta.2_linux-x86_64
       - name: Download CANN
         if: steps.cache-cann.outputs.cache-hit != 'true'
         run: |
-          wget -qO cann.run https://ascend-cann-open.obs.cn-north-4.myhuaweicloud.com/CANN/CANN%209.2.0-beta.2/Ascend-cann_9.2.0-beta.2_linux-x86_64.run
+          wget -qO cann.run https://ascend-repo.obs.cn-east-2.myhuaweicloud.com/CANN/CANN%209.3.T3/Ascend-cann-toolkit_9.3.0-beta.2_linux-x86_64.run
       - name: Install CANN
         run: |
           printf 'y\ny\n2\n' | bash cann.run --full
@@ -87,13 +87,13 @@ jobs:
         uses: actions/cache@v5
         with:
           path: llvm
-          key: llvm-19.1.7-x86_64
+          key: llvm-22.1.8-x86_64
       - name: Download LLVM
         if: steps.cache-llvm.outputs.cache-hit != 'true'
         run: |
           mkdir llvm
           cd llvm
-          wget -qO llvm.tar.xz https://cann-ai.obs.cn-north-4.myhuaweicloud.com/llvm/llvm-19.1.7-x86_64.tar.xz
+          wget -qO llvm.tar.xz https://llvm-project.infrae.top/LLVM-22.1.8-Linux-X64.tar.xz
           tar xf llvm.tar.xz --strip-components 1
           rm llvm.tar.xz
       - name: Configure Pages

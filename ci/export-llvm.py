@@ -9,8 +9,8 @@ import subprocess
 
 
 root = Path('/opt/llvm')
-revision = 'cd708029e0b2869e80abe31ddb175f7c35361f90'
-version = '19.1.7'
+revision = 'ca7933e47d3a3451d81e72ac174dcb5aa28b59d1'
+version = '22.1.8'
 arch = os.environ['LLVM_ARCH']
 base_image = os.environ['BASE_IMAGE']
 
@@ -34,7 +34,7 @@ assert elf_count and versions and max(versions) <= (2, 28), versions
 shutil.copyfile('/opt/licenses/LLVM.txt', root / 'LICENSE.TXT')
 output = Path('/out')
 assert not list(output.iterdir())
-archive = output / f'llvm-{revision[:8]}-manylinux_2_28-{arch}.tar.xz'
+archive = output / f'llvm-{arch}.tar.xz'
 subprocess.run(['tar', '--sort=name', '-C', '/opt', '-cJf', str(archive), 'llvm'], check=True,
                env={**os.environ, 'XZ_OPT': '-T2 -3'})
 
@@ -61,6 +61,7 @@ manifest = {
     'llvm_cmake_config_sha256': digest(root / 'lib/cmake/llvm/LLVMConfig.cmake'),
     'scope': 'LLVM installation only; no Python, CANN, source checkout or build tree',
 }
-(output / 'toolchain-passport.json').write_text(json.dumps(manifest, indent=2) + '\n')
+(output / f'llvm-{arch}.json').write_text(json.dumps(manifest, indent=2) + '\n')
+(output / f'llvm-{arch}.sha256').write_text(f'{manifest["archive_sha256"]}  {archive.name}\n')
 (output / 'SHA256SUMS').write_text(''.join(f'{digest(path)}  {path.name}\n' for path in sorted(output.iterdir())))
 print(json.dumps(manifest))

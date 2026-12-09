@@ -7,7 +7,7 @@ import re
 import subprocess
 
 arch = os.environ['LLVM_ARCH']
-revision = 'cd708029e0b2869e80abe31ddb175f7c35361f90'
+revision = 'ca7933e47d3a3451d81e72ac174dcb5aa28b59d1'
 root = Path('llvm-' + arch)
 container = subprocess.check_output(['docker', 'create', 'llvm-export'], text=True).strip()
 try:
@@ -17,7 +17,7 @@ finally:
     subprocess.run(['docker', 'rm', container], check=True)
 assert revision in (root / 'include/llvm/Support/VCSRevision.h').read_text()
 version = subprocess.check_output(['docker', 'run', '--rm', 'llvm-export', '/opt/llvm/bin/llvm-config', '--version'], text=True).strip()
-assert version == '19.1.7'
+assert version == '22.1.8'
 highest = (0, 0)
 count = 0
 for path in root.rglob('*'):
@@ -41,6 +41,6 @@ with archive.open('rb') as stream:
         digest.update(chunk)
 passport = {'revision': revision, 'version': version, 'arch': arch, 'sha256': digest.hexdigest(),
             'maximum_glibc': '.'.join(map(str, highest)), 'elf_files': count,
-            'builder_recipe': '23f0af9f801fb6cdcd877ccf4b14486bcd3f2f37', 'run_id': os.environ['GITHUB_RUN_ID']}
+            'builder_recipe': os.environ['RECIPE_SHA'], 'run_id': os.environ['GITHUB_RUN_ID']}
 (archive.parent / (root.name + '.json')).write_text(json.dumps(passport, indent=2) + '\n')
 (archive.parent / (root.name + '.sha256')).write_text(digest.hexdigest() + '  ' + archive.name + '\n')

@@ -44,6 +44,22 @@ class RecipeTests(unittest.TestCase):
             })
             self.assertIn('manylinux_2_28', target['base_image'])
 
+    def test_llvm_revision_is_22_1_8(self):
+        revision = 'ca7933e47d3a3451d81e72ac174dcb5aa28b59d1'
+        self.assertEqual({get_target(name)['version'] for name in ALL_TARGETS}, {'22.1.8'})
+        self.assertEqual({get_target(name)['revision'] for name in ALL_TARGETS}, {revision})
+        root = Path(__file__).resolve().parents[1]
+        for name in ('build-llvm.sh', 'install-llvm.sh', 'export-llvm.py', 'archive-toolchain.py'):
+            self.assertIn(revision, (root / 'ci' / name).read_text())
+        self.assertIn('LLVM_22_1_8_X86_64_ARCHIVE_SHA256', (root / 'ci/install-llvm.sh').read_text())
+        self.assertIn('LLVM_22_1_8_AARCH64_ARCHIVE_SHA256', (root / 'ci/install-llvm.sh').read_text())
+        for name in ('README.md', '.github/workflows/llvm.yml', '.github/workflows/toolchains.yml'):
+            self.assertIn(revision[:7], (root / name).read_text())
+
+        self.assertIn('merge-multiple: true', (root / '.github/workflows/toolchains.yml').read_text())
+        self.assertIn('sha256sum -c llvm-x86_64.sha256', (root / '.github/workflows/toolchains.yml').read_text())
+        self.assertIn('sha256sum -c llvm-aarch64.sha256', (root / '.github/workflows/toolchains.yml').read_text())
+
     def test_manylinux_glibc_ceiling_is_2_28(self):
         source = Path(__file__).with_name('check-wheel.py').read_text()
         self.assertIn('max(glibc) <= (2, 28)', source)

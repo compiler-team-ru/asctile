@@ -1,9 +1,9 @@
 {
   "cp39-aarch64": {
-    "version": "19.1.7",
+    "version": "22.1.8",
     "source_repository": "https://github.com/llvm/llvm-project.git",
     "source_instructions": "experimental/asctile/docs/installation/build-from-source.rst",
-    "revision": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "revision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
     "arch": "aarch64",
     "python_tag": "cp39",
     "python_bin": "/usr/local/bin/python3.9",
@@ -13,10 +13,10 @@
     "zstd_soname": null
   },
   "cp310-aarch64": {
-    "version": "19.1.7",
+    "version": "22.1.8",
     "source_repository": "https://github.com/llvm/llvm-project.git",
     "source_instructions": "experimental/asctile/docs/installation/build-from-source.rst",
-    "revision": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "revision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
     "arch": "aarch64",
     "python_tag": "cp310",
     "python_bin": "/usr/local/bin/python3.10",
@@ -26,10 +26,10 @@
     "zstd_soname": null
   },
   "cp311-aarch64": {
-    "version": "19.1.7",
+    "version": "22.1.8",
     "source_repository": "https://github.com/llvm/llvm-project.git",
     "source_instructions": "experimental/asctile/docs/installation/build-from-source.rst",
-    "revision": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "revision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
     "arch": "aarch64",
     "python_tag": "cp311",
     "python_bin": "/usr/local/bin/python3.11",
@@ -39,10 +39,10 @@
     "zstd_soname": null
   },
   "cp312-aarch64": {
-    "version": "19.1.7",
+    "version": "22.1.8",
     "source_repository": "https://github.com/llvm/llvm-project.git",
     "source_instructions": "experimental/asctile/docs/installation/build-from-source.rst",
-    "revision": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "revision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
     "arch": "aarch64",
     "python_tag": "cp312",
     "python_bin": "/usr/local/bin/python3.12",
@@ -52,10 +52,10 @@
     "zstd_soname": null
   },
   "cp313-aarch64": {
-    "version": "19.1.7",
+    "version": "22.1.8",
     "source_repository": "https://github.com/llvm/llvm-project.git",
     "source_instructions": "experimental/asctile/docs/installation/build-from-source.rst",
-    "revision": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "revision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
     "arch": "aarch64",
     "python_tag": "cp313",
     "python_bin": "/usr/local/bin/python3.13",
@@ -65,10 +65,10 @@
     "zstd_soname": null
   },
   "cp314-aarch64": {
-    "version": "19.1.7",
+    "version": "22.1.8",
     "source_repository": "https://github.com/llvm/llvm-project.git",
     "source_instructions": "experimental/asctile/docs/installation/build-from-source.rst",
-    "revision": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "revision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
     "arch": "aarch64",
     "python_tag": "cp314",
     "python_bin": "/usr/local/bin/python3.14",
@@ -78,10 +78,10 @@
     "zstd_soname": null
   },
   "cp39-x86_64": {
-    "version": "19.1.7",
+    "version": "22.1.8",
     "source_repository": "https://github.com/llvm/llvm-project.git",
     "source_instructions": "experimental/asctile/docs/installation/build-from-source.rst",
-    "revision": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "revision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
     "arch": "x86_64",
     "python_tag": "cp39",
     "python_bin": "/usr/local/bin/python3.9",
@@ -91,10 +91,10 @@
     "zstd_soname": null
   },
   "cp310-x86_64": {
-    "version": "19.1.7",
+    "version": "22.1.8",
     "source_repository": "https://github.com/llvm/llvm-project.git",
     "source_instructions": "experimental/asctile/docs/installation/build-from-source.rst",
-    "revision": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "revision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
     "arch": "x86_64",
     "python_tag": "cp310",
     "python_bin": "/usr/local/bin/python3.10",
@@ -104,10 +104,10 @@
     "zstd_soname": null
   },
   "cp311-x86_64": {
-    "version": "19.1.7",
+    "version": "22.1.8",
     "source_repository": "https://github.com/llvm/llvm-project.git",
     "source_instructions": "experimental/asctile/docs/installation/build-from-source.rst",
-    "revision": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "revision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
     "arch": "x86_64",
     "python_tag": "cp311",
     "python_bin": "/usr/local/bin/python3.11",
@@ -117,10 +117,10 @@
     "zstd_soname": null
   },
   "cp312-x86_64": {
-    "version": "19.1.7",
+    "version": "22.1.8",
     "source_repository": "https://github.com/llvm/llvm-project.git",
     "source_instructions": "experimental/asctile/docs/installation/build-from-source.rst",
-    "revision": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "revision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
     "arch": "x86_64",
     "python_tag": "cp312",
     "python_bin": "/usr/local/bin/python3.12",
@@ -130,10 +130,10 @@
     "zstd_soname": null
   },
   "cp313-x86_64": {
-    "version": "19.1.7",
+    "version": "22.1.8",
     "source_repository": "https://github.com/llvm/llvm-project.git",
     "source_instructions": "experimental/asctile/docs/installation/build-from-source.rst",
-    "revision": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "revision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
     "arch": "x86_64",
     "python_tag": "cp313",
     "python_bin": "/usr/local/bin/python3.13",
@@ -143,10 +143,10 @@
     "zstd_soname": null
   },
   "cp314-x86_64": {
-    "version": "19.1.7",
+    "version": "22.1.8",
     "source_repository": "https://github.com/llvm/llvm-project.git",
     "source_instructions": "experimental/asctile/docs/installation/build-from-source.rst",
-    "revision": "cd708029e0b2869e80abe31ddb175f7c35361f90",
+    "revision": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
     "arch": "x86_64",
     "python_tag": "cp314",
     "python_bin": "/usr/local/bin/python3.14",
