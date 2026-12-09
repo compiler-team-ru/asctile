@@ -51,8 +51,9 @@ class RecipeTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         for name in ('build-llvm.sh', 'install-llvm.sh', 'export-llvm.py', 'archive-toolchain.py'):
             self.assertIn(revision, (root / 'ci' / name).read_text())
-        self.assertIn('LLVM_22_1_8_X86_64_ARCHIVE_SHA256', (root / 'ci/install-llvm.sh').read_text())
-        self.assertIn('LLVM_22_1_8_AARCH64_ARCHIVE_SHA256', (root / 'ci/install-llvm.sh').read_text())
+        installer = (root / 'ci/install-llvm.sh').read_text()
+        self.assertRegex(installer, r'x86_64\) sha=[0-9a-f]{64} ;;')
+        self.assertRegex(installer, r'aarch64\) sha=[0-9a-f]{64} ;;')
         for name in ('README.md', '.github/workflows/llvm.yml', '.github/workflows/toolchains.yml'):
             self.assertIn(revision[:7], (root / name).read_text())
 

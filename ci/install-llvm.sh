@@ -3,8 +3,8 @@
 set -euo pipefail
 arch=$(uname -m)
 case "$arch" in
-  x86_64) sha=LLVM_22_1_8_X86_64_ARCHIVE_SHA256 ;;
-  aarch64) sha=LLVM_22_1_8_AARCH64_ARCHIVE_SHA256 ;;
+  x86_64) sha=29bf8646a1a0280a9eb6ffe07648f67aa38d811fbd16cd54cef25e00d4884271 ;;
+  aarch64) sha=6764db68900db5e2b75aa585af7c01828c8e38a588796e2bd53916bd55ace98a ;;
   *) echo "Unsupported LLVM architecture: $arch" >&2; exit 1 ;;
 esac
 url="https://github.com/compiler-team-ru/asctile/releases/download/llvm-ca7933e-manylinux_2_28-v1/llvm-${arch}.tar.xz"
