@@ -93,7 +93,7 @@ jobs:
         run: |
           mkdir llvm
           cd llvm
-          wget -qO llvm.tar.xz https://llvm-project.infrae.top/LLVM-22.1.8-Linux-X64.tar.xz
+          wget -qO llvm.tar.xz https://github.com/compiler-team-ru/asctile/releases/download/llvm-ca7933e-manylinux_2_28-v1/llvm-x86_64.tar.xz
           tar xf llvm.tar.xz --strip-components 1
           rm llvm.tar.xz
       - name: Configure Pages
