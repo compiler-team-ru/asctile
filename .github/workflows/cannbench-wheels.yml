@@ -1,0 +1,152 @@
+name: CANNBench wheels
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/cannbench-wheels.yml', 'cannbench/**']
+  workflow_run:
+    workflows: ["Development wheel"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Manual build only (exact pyasc-dev version)"
+        type: string
+      build_run:
+        description: "Publish only (completed CANNBench build run ID)"
+        type: string
+      model_evidence:
+        description: "Publish only (approved JSON from the VM qualification)"
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  select:
+    if: >-
+      github.repository == 'compiler-team-ru/asctile' &&
+      ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+       (github.ref == 'refs/heads/main' &&
+        ((github.event_name == 'workflow_dispatch' && !inputs.build_run) ||
+         (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_repository.full_name == github.repository))))
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - name: Fetch the published source marker (absent on skipped builds)
+        if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          pattern: published-*
+          path: markers
+      - id: release
+        env:
+          MANUAL: ${{ inputs.version }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          if os.environ['GITHUB_EVENT_NAME'] == 'pull_request':
+              # Exercise both native runners against a known public release.
+              version = '1.1.1.dev20261214205151'
+          elif os.environ['GITHUB_EVENT_NAME'] == 'workflow_run':
+              markers = list(Path('markers').rglob('published.json'))
+              if not markers:
+                  print('No development release in this run.')
+                  raise SystemExit(0)
+              marker, = markers
+              version = json.loads(marker.read_text())['version']
+          else:
+              version = os.environ['MANUAL']
+          assert re.fullmatch(r'\d+\.\d+\.\d+\.dev\d{14}', version)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              print('version=' + version, file=f)
+          PY
+
+  build:
+    needs: select
+    if: needs.select.outputs.version != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: x86_64, runner: ubuntu-24.04}
+          - {arch: aarch64, runner: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: '3.13'
+      - name: Repackage verified compiler and check two clean installs
+        env:
+          VERSION: ${{ needs.select.outputs.version }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          python -m unittest discover -s cannbench
+          python cannbench/candidate.py "$VERSION" "$ARCH"
+          for leg in 1 2; do
+            python -m venv "$RUNNER_TEMP/clean-$leg"
+            py="$RUNNER_TEMP/clean-$leg/bin/python"
+            "$py" -m pip install --only-binary=:all: -c cannbench/requirements.lock candidate/*.whl
+            "$py" -m pip check
+            "$py" -I cannbench/verify.py candidate/candidate.json
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import os, json
+          p = Path('candidate/candidate.json')
+          d = json.loads(p.read_text())
+          d.update(run_id=os.environ['GITHUB_RUN_ID'], attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+                   commit=os.environ['GITHUB_SHA'], imports=2)
+          p.write_text(json.dumps(d, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: cannbench-${{ matrix.arch }}
+          path: candidate/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+
+  publish:
+    if: >-
+      github.repository == 'compiler-team-ru/asctile' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' && inputs.build_run && inputs.model_evidence && !inputs.version
+    runs-on: ubuntu-latest
+    environment: pypi-cannbench
+    concurrency: cannbench-publication
+    permissions:
+      contents: write
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run }}
+          pattern: cannbench-*
+          path: retained
+      - id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODEL_EVIDENCE: ${{ inputs.model_evidence }}
+          BUILD_RUN: ${{ inputs.build_run }}
+        run: python3 cannbench/release.py prepare
+      - if: steps.verify.outputs.upload == 'yes'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: dist/
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 cannbench/release.py finish
